@@ -1,0 +1,50 @@
+name: trustcad_smoke
+seeds: [42]
+feedstock:
+  panel_dim: 12
+  n_parents: 4
+  regime_dim: 5
+  horizon: 1
+  train_span: 48
+  val_span: 8
+  test_span: 8
+  crisis_vix: 30.0
+  lowvol_vix: 15.0
+  signal: 0.8
+  synth_seed: 1
+  source: synthetic
+material:
+  hidden: 16
+  depth: 2
+  theta: 0.5
+  edge_cutoff: 0.3
+  partial_alpha: 0.1
+  bootstrap: 16
+  mc_dropout: 0.1
+  trust_floor: 0.7
+  use_lcsg: true
+  use_scmia: true
+  use_pcaw: true
+  use_irm: true
+  nonlinear: false
+maturation:
+  episodes: 512
+  rollout: 64
+  ppo_epochs: 2
+  minibatch: 32
+  grad_accum: 1
+  world_size: 1
+  clip: 0.2
+  entropy_coef: 0.01
+  value_coef: 0.5
+  gamma: 0.99
+  gae_lambda: 0.95
+  lr: 0.01
+  weight_decay: 0.0
+  warmup: 8
+  grad_clip: 0.5
+  kl_penalty: 0.1
+  irm_coef: 1.0
+  ema: 0.0
+  precision: fp32
+  seed: 42

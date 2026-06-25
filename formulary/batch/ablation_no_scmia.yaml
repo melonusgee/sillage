@@ -1,0 +1,5 @@
+name: trustcad_ablation_no_scmia
+feedstock:
+  source: synthetic
+material:
+  use_scmia: false

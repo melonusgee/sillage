@@ -1,0 +1,22 @@
+SILLAGE FEEDSTOCK ENDPOINTS
+verified reachable on 2025 retrieval; unreachable sources are not listed.
+
+FRED-MD monthly macro panel (128 series, vintage CSV)
+    https://files.stlouisfed.org/files/htdocs/fred-md/monthly/current.csv
+    coverage 1959-01 onward; the 2000-2022 window supplies T=276 monthly rows
+    terms: Federal Reserve Bank of St. Louis public economic data
+
+Yahoo Finance daily equity / index closes (via yfinance)
+    https://github.com/ranaroussi/yfinance
+    license: Apache-2.0 (client); upstream Yahoo Finance terms apply
+
+CryptoDataDownload ETHUSD daily series (out-of-distribution probe)
+    https://www.cryptodatadownload.com/
+    coverage 2017-01 onward; held out from estimation and training
+
+NOTES
+    The Oxford-Man Institute Realized Library was decommissioned and its host no
+    longer resolves; the QLIKE evaluation therefore relies on realized variance
+    rebuilt from the daily closes above. Replace the synthetic feedstock by
+    pointing feedstock.panel_csv / feedstock.realized_csv at local copies of the
+    series and setting feedstock.source to a non-synthetic value.

@@ -1,0 +1,50 @@
+name: trustcad_main
+seeds: [42, 123, 256, 512, 1024]
+feedstock:
+  panel_dim: 128
+  n_parents: 8
+  regime_dim: 5
+  horizon: 1
+  train_span: 228
+  val_span: 24
+  test_span: 24
+  crisis_vix: 30.0
+  lowvol_vix: 15.0
+  signal: 0.62
+  synth_seed: 7
+  source: synthetic
+material:
+  hidden: 64
+  depth: 2
+  theta: 0.5
+  edge_cutoff: 0.3
+  partial_alpha: 0.05
+  bootstrap: 500
+  mc_dropout: 0.1
+  trust_floor: 0.7
+  use_lcsg: true
+  use_scmia: true
+  use_pcaw: true
+  use_irm: true
+  nonlinear: false
+maturation:
+  episodes: 100000
+  rollout: 4096
+  ppo_epochs: 10
+  minibatch: 256
+  grad_accum: 24
+  world_size: 16
+  clip: 0.2
+  entropy_coef: 0.01
+  value_coef: 0.5
+  gamma: 0.99
+  gae_lambda: 0.95
+  lr: 2.0e-7
+  weight_decay: 0.0
+  warmup: 4000
+  grad_clip: 0.5
+  kl_penalty: 0.1
+  irm_coef: 1.0
+  ema: 0.0
+  precision: fp32
+  seed: 42

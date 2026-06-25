@@ -1,0 +1,5 @@
+name: trustcad_ablation_no_lcsg
+feedstock:
+  source: synthetic
+material:
+  use_lcsg: false

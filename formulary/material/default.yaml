@@ -1,0 +1,13 @@
+hidden: 64
+depth: 2
+theta: 0.5
+edge_cutoff: 0.3
+partial_alpha: 0.05
+bootstrap: 500
+mc_dropout: 0.1
+trust_floor: 0.7
+use_lcsg: true
+use_scmia: true
+use_pcaw: true
+use_irm: true
+nonlinear: false

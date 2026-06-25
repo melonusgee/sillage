@@ -1,0 +1,12 @@
+panel_dim: 128
+n_parents: 8
+regime_dim: 5
+horizon: 1
+train_span: 228
+val_span: 24
+test_span: 24
+crisis_vix: 30.0
+lowvol_vix: 15.0
+signal: 0.62
+synth_seed: 7
+source: synthetic

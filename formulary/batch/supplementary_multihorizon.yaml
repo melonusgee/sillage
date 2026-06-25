@@ -1,0 +1,5 @@
+name: trustcad_supplementary_multihorizon
+feedstock:
+  source: synthetic
+  horizon: 22
+  test_span: 24

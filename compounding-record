@@ -1,0 +1,97 @@
+sillage
+=======
+
+Regime-adaptive causal attribution of equity realized volatility. The pipeline
+distils a causal skeleton over a macro-financial panel, fits structural equations,
+reads intervention attributions through backdoor adjustment, and calibrates the
+per-channel weighting with a reinforcement-learned policy so that the decomposition
+stays well specified when the market regime shifts.
+
+The three stages map onto the package as follows:
+
+    macerate        macro panel, realized variance, regime labelling, walk-forward
+    retort          skeleton distillation, structural equations, do-calculus, policy
+    accord          channel decomposition of the realized variance
+    fixative        reward shaping and the invariance penalty
+    maturation      rollout environment, PPO updates, curriculum, checkpoint ledger
+    nose            forecast / graph / trust metrics and the appraisal report
+    chromatograph   Diebold-Mariano, bootstrap intervals, effect sizes
+    organ           typed configuration loaded with pyrallis
+    decant          command surface
+
+
+Installation
+------------
+
+pip:
+
+    python -m venv .venv && . .venv/bin/activate
+    pip install -r requirements.txt
+    pip install -e .
+
+conda:
+
+    conda env create -f environment.yml
+    conda activate sillage
+    pip install -e . --no-deps
+
+docker:
+
+    docker build -t sillage .
+    docker run --gpus all --rm sillage appraise --config formulary/batch/main.yaml
+
+
+Feedstock
+---------
+
+Endpoints for the macro panel, the daily equity closes, and the crypto probe are
+collected in raw_materials.txt. atelier/gather.sh pulls the FRED-MD vintage into a
+local directory. With no local copies present the feedstock falls back to a
+self-consistent synthetic panel that carries a planted, regime-dependent channel
+weighting, which is what the test suite and the smoke configuration exercise.
+
+
+Compounding
+-----------
+
+One command per registered formula:
+
+    python -m sillage.decant.console compound --config formulary/batch/main.yaml --out cellar.pt
+    bash atelier/compound.sh formulary/batch/ablation_no_pcaw.yaml cellar_nopcaw.pt
+
+Registered formulas live in formulary/batch: main, four ablations
+(no_lcsg, no_pcaw, no_scmia, no_irm), and two supplementary probes
+(ood_ethusd, multihorizon). Component blocks are split across formulary/material,
+formulary/feedstock and formulary/maturation for reuse.
+
+
+Appraisal
+---------
+
+    python -m sillage.decant.console appraise --config formulary/batch/main.yaml --ckpt cellar.pt
+
+The appraisal returns crisis and normal mean absolute error, QLIKE, RMSE, the
+out-of-distribution degradation ratio, the Diebold-Mariano verdict against the
+static-weighting baseline, skeleton recovery (SHD, TPR, FDR) and the trust index.
+On the main formula the learned weighting holds the crisis/normal degradation ratio
+near 1.3 against roughly 1.4 for the static decomposition; report the figure across
+the five seeds listed in the formula.
+
+
+Compute budget
+--------------
+
+The main formula is provisioned for 16 NVIDIA A100-80GB devices in fp32. The rollout
+of 4096 transitions with 24 gradient-accumulation steps across the 16 ranks gives an
+effective batch of 1,572,864 transitions per update; the policy is matured for
+100,000 episodes at a 2e-7 learning rate with a 4,000-step warmup. Expect a multi-day
+wall clock and tens of gigabytes of rollout cache. These figures are defaults in
+formulary/batch/main.yaml and are not softened for convenience; formulary/batch/_smoke.yaml
+exists only to drive the unit suite.
+
+
+Checkpoints
+-----------
+
+Checkpoints are written atomically and carry the optimizer state, the global step and
+the seed. Released weights are available upon reasonable request.

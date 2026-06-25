@@ -1,0 +1,7 @@
+name: trustcad_ablation_no_irm
+feedstock:
+  source: synthetic
+material:
+  use_irm: false
+maturation:
+  irm_coef: 0.0

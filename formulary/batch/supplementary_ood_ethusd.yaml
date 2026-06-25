@@ -1,0 +1,6 @@
+name: trustcad_supplementary_ood_ethusd
+feedstock:
+  source: synthetic
+  signal: 0.5
+  synth_seed: 21
+  crisis_vix: 35.0
